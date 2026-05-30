@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elden Ring Randomizer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="Navigation">
+      <button class="nav-item" type="button" data-mode="build" aria-pressed="false">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M5 20v-7M12 20V4M19 20v-9" />
+            <path d="M3 13h4M10 4h4M17 11h4" />
+          </svg>
+        </span>
+        <span>Builds</span>
+      </button>
+      <button class="nav-item active" type="button" data-mode="class" aria-pressed="true">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z" />
+          </svg>
+        </span>
+        <span>Classes</span>
+      </button>
+    </aside>
+
+    <main class="app">
+      <section class="topbar" aria-live="polite">
+        <div>
+          <p class="eyebrow" id="modeLabel">Class Randomizer</p>
+          <h1 id="title">Spin for a class</h1>
+        </div>
+        <div class="result-pill" id="latestResult">Ready</div>
+      </section>
+
+      <section class="workspace">
+        <div class="wheel-zone">
+          <div class="pointer" aria-hidden="true"></div>
+          <div class="wheel" id="wheel" role="img" aria-label="Random selection wheel"></div>
+          <button class="spin-button" id="spinButton" type="button">Spin</button>
+        </div>
+
+        <aside class="panel">
+          <div class="panel-section">
+            <p class="panel-label">Mode</p>
+            <h2 id="panelTitle">Classes</h2>
+            <p class="panel-copy" id="panelCopy">
+              Spin the wheel to pick one random class.
+            </p>
+          </div>
+
+          <div class="selection-box" id="selectionBox">
+            <p class="panel-label">Current Result</p>
+            <strong id="selectedText">None</strong>
+          </div>
+
+          <div class="build-flow hidden" id="buildFlow">
+            <div class="step-row">
+              <span class="step active" id="classStep">1</span>
+              <div>
+                <p>Class</p>
+                <strong id="buildClassText">Spin first</strong>
+              </div>
+            </div>
+            <div class="step-row">
+              <span class="step" id="buildStep">2</span>
+              <div>
+                <p>Build</p>
+                <strong id="buildResultText">Waiting</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="list-wrap">
+            <p class="panel-label" id="listLabel">Available Classes</p>
+            <div class="option-list" id="optionList"></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
